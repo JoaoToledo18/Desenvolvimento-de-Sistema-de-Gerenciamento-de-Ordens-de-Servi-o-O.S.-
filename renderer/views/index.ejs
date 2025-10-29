@@ -1,0 +1,30 @@
+<%- include('layout', { body: `
+  <h2>Ordens de Serviço</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Equipamento</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${ordens.map(os => `
+        <tr>
+          <td>${os.id}</td>
+          <td>${os.cliente_nome}</td>
+          <td>${os.equipamento}</td>
+          <td>${os.status}</td>
+          <td>
+            ${os.status === 'Aberto' ? `
+              <a href="/os/${os.id}/concluir">Concluir</a> |
+              <a href="/os/${os.id}/deletar">Excluir</a>
+            ` : '—'}
+          </td>
+        </tr>
+      `).join('')}
+    </tbody>
+  </table>
+` }) %>

@@ -1,0 +1,15 @@
+<%- include('layout', { body: `
+  <h2>Nova Ordem de Serviço</h2>
+  <form action="/os" method="POST">
+    <label>Cliente:</label>
+    <input type="text" name="cliente_nome" required>
+
+    <label>Equipamento:</label>
+    <input type="text" name="equipamento" required>
+
+    <label>Descrição do Problema:</label>
+    <textarea name="descricao_problema" required></textarea>
+
+    <button type="submit">Salvar</button>
+  </form>
+` }) %>
